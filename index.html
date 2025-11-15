@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>G9 Bilingual English — Conditionals (Set A & Set B)</title>
+<style>
+  :root{
+    --bg:#0f172a;           /* slate-900 */
+    --panel:#111827;        /* gray-900 */
+    --ink:#e5e7eb;          /* gray-200 */
+    --muted:#a1a1aa;        /* zinc-400 */
+    --brand:#22d3ee;        /* cyan-400 */
+    --brand-2:#818cf8;      /* indigo-400 */
+    --accent:#34d399;       /* emerald-400 */
+    --danger:#f87171;       /* red-400 */
+    --card:#0b1023;         /* deeper panel */
+    --focus:#fde68a;        /* amber-300 */
+  }
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Times New Roman", Times, serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.15), transparent 60%),
+      radial-gradient(1200px 600px at 110% 10%, rgba(129,140,248,.12), transparent 60%),
+      linear-gradient(180deg, #0b1023, #0f172a 40%, #0b1023);
+    color:var(--ink);
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:28px 18px 80px;}
+  .hero{
+    border-radius:20px;
+    padding:20px 22px;
+    background:
+      linear-gradient(135deg, rgba(34,211,238,.12), rgba(129,140,248,.10)),
+      linear-gradient(0deg, rgba(255,255,255,.03), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  h1{font-size:32px; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:15px; margin-bottom:14px}
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+  .field{flex:1 1 220px}
+  .field label{display:block; font-size:14px; color:var(--muted); margin-bottom:4px}
+  .input, select{
+    width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+    background:var(--panel); color:var(--ink); outline:none;
+  }
+  .input:focus, select:focus{border-color:var(--focus); box-shadow:0 0 0 3px rgba(253,230,138,.15)}
+  .bar{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    padding:10px 14px; border-radius:999px; color:#0b1023; font-weight:bold;
+    background:linear-gradient(135deg, var(--brand), var(--brand-2));
+    box-shadow:0 6px 18px rgba(34,211,238,.25), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn.secondary{
+    background:linear-gradient(135deg, #c4b5fd, #93c5fd);
+  }
+  .btn.danger{
+    color:white;
+    background:linear-gradient(135deg, #fb7185, #f59e0b);
+  }
+  .pill{ padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08); font-size:12px; color:var(--muted); display:inline-block; margin-left:6px}
+  .cards{margin-top:18px; display:grid; gap:14px}
+  .card{
+    padding:16px 16px 14px; border-radius:16px;
+    background:var(--card); border:1px solid rgba(255,255,255,.08);
+  }
+  .qhead{display:flex; gap:8px; align-items:flex-start}
+  .qid{
+    min-width:44px; height:44px; border-radius:12px;
+    background:linear-gradient(135deg, var(--accent), #60a5fa);
+    color:#0b1023; font-weight:700; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 16px rgba(52,211,153,.25);
+  }
+  .qtext{font-size:18px; line-height:1.4}
+  .opts{margin:10px 0 4px; display:grid; gap:8px}
+  .opt{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:8px 10px; border-radius:12px; background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .opt input{margin-top:3px}
+  .hint{
+    margin-top:8px; font-size:14px; color:var(--muted);
+    padding:8px 10px; border-left:3px solid var(--focus); background:rgba(253,230,138,.08); border-radius:8px;
+    display:none;
+  }
+  .showhint .hint{display:block}
+  .toggle-hint{
+    font-size:12px; color:var(--focus); background:transparent; border:none; cursor:pointer; padding:0; margin-top:6px;
+    text-decoration:underline;
+  }
+  .oe{
+    margin:10px 0 0; display:block; width:100%; min-height:84px;
+    padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+    background:var(--panel); color:var(--ink);
+  }
+  .section-title{
+    margin-top:18px; margin-bottom:8px; font-size:20px; font-weight:700;
+  }
+  .guide{
+    margin-top:16px; padding:14px; border-radius:14px; background:rgba(34,211,238,.08);
+    border:1px dashed rgba(34,211,238,.35); color:#d1fae5;
+  }
+  .foot{
+    position:sticky; bottom:0; left:0; right:0; padding:12px 16px; backdrop-filter: blur(8px);
+    background:linear-gradient(180deg, rgba(11,16,35,.05), rgba(11,16,35,.55));
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace; color:#e2e8f0}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>G9 Bilingual English — Conditionals</h1>
+    <div class="sub">Zero • First • Second • Third • Mixed — Set A (MCQs) and Set B (Open-ended). All answers in this UI; download your answer sheet as Word after you finish.</div>
+
+    <div class="row">
+      <div class="field">
+        <label for="studentName">Student name / ชื่อนักเรียน</label>
+        <input id="studentName" class="input" placeholder="e.g., Nadol Kaewyen" />
+      </div>
+      <div class="field">
+        <label for="classInfo">Class & No. / ห้อง & เลขที่</label>
+        <input id="classInfo" class="input" placeholder="e.g., M.3/4 No. 12" />
+      </div>
+      <div class="field">
+        <label for="paperSelect">Choose question set / เลือกชุดข้อสอบ</label>
+        <select id="paperSelect" class="input">
+          <option value="A">Set A — 25 MCQs</option>
+          <option value="B">Set B — 15 Open-ended</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button id="startBtn" class="btn">Load Selected Set</button>
+      <button id="resetBtn" class="btn secondary" type="button">Reset</button>
+      <span class="pill">Font: Times New Roman</span>
+      <span class="pill">Hints available per item</span>
+    </div>
+
+    <div class="guide">
+      <strong>How to answer (วิธีทำข้อสอบ):</strong>
+      <ul style="margin:8px 0 0 18px;">
+        <li><b>MCQ</b>: select exactly one option A–D. Use the <em>Hint</em> to recall the correct conditional form.</li>
+        <li><b>Open-ended</b>: type 1–2 sentences or short phrases as instructed (no tables). Keep tense and form consistent.</li>
+        <li><b>Forms recap</b>: Zero (present→present, truths); First (present if-clause for realistic future + <span class="mono">will</span>); Second (past form + <span class="mono">would</span> for unreal now/future); Third (had + V-ed → would have + V-ed); Mixed (past→present or present→past).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="questions" class="cards" aria-live="polite"></div>
+
+  <div class="foot">
+    <div class="row" style="align-items:center; gap:12px">
+      <div class="field" style="flex:2 1 360px">
+        <label for="remarks">Optional remark (for teacher)/ หมายเหตุเพิ่มเติม</label>
+        <input id="remarks" class="input" placeholder="e.g., I used hints for Q5 and Q9." />
+      </div>
+      <div class="bar" style="margin-top:22px">
+        <button id="downloadBtn" class="btn">Download Answer Sheet (.doc)</button>
+        <button id="checkBtn" class="btn danger">Check Completion</button>
+      </div>
+    </div>
+    <div class="muted" id="status" style="margin-top:6px"></div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   DATA: Set A (25 MCQs)
+   ========================= */
+const setA = [
+  {id:1, kind:"mcq", q:"Identify the correct zero conditional:", A:"If it will rain, we will cancel the trip.", B:"If water reaches 100°C, it boils.", C:"If I lived closer, I would go more often.", D:"If I had studied, I would have passed.", hint:"Zero = general truths: present simple in both clauses."},
+  {id:2, kind:"mcq", q:"Future reference in if-clauses:", A:"If it will rain tomorrow, I’ll take the car.", B:"If it rains tomorrow, I’ll take the car.", C:"If it will be sunny, we will have a picnic.", D:"If it would rain, we would stay home.", hint:"For future meaning after if, use present: 'If it rains, I’ll…'"},
+  {id:3, kind:"mcq", q:"Choose the best replacement for ‘if’ without changing meaning: “You can leave ___ you finish the test.”", A:"unless", B:"as long as", C:"would have", D:"had", hint:"‘as long as’ = on the condition that."},
+  {id:4, kind:"mcq", q:"Which sentence shows an unreal present (second conditional)?", A:"If I were you, I wouldn’t worry.", B:"If it rains, we’ll cancel.", C:"If I had left early, I would have arrived on time.", D:"If water freezes, it becomes solid.", hint:"Second: past form + would about now (advice/hypothesis)."},
+  {id:5, kind:"mcq", q:"Complete the third conditional: “If she ___ the instructions, she ___ the exam.”", A:"understands / will pass", B:"understood / would pass", C:"had understood / would have passed", D:"would understand / would pass", hint:"Third: had + past participle → would have + V-ed."},
+  {id:6, kind:"mcq", q:"Mixed (past cause → present result) :", A:"If I were taller, I would have joined the team.", B:"If I hadn’t missed the bus, I would have arrived earlier.", C:"If I had saved more last year, I would own a car now.", D:"If it rains, the match is cancelled.", hint:"Past perfect in if-clause; result now = would + base."},
+  {id:7, kind:"mcq", q:"Mixed (present cause → past result) :", A:"If he spoke Spanish, he would have got the job in Madrid.", B:"If he had spoken Spanish, he would get the job now.", C:"If he speaks Spanish, he gets the job.", D:"If he will speak Spanish, he will get the job.", hint:"Present unreal → would have + V-ed (past result)."},
+  {id:8, kind:"mcq", q:"Choose the best option: “I won’t go to the concert ___ I get a free ticket.”", A:"unless", B:"as soon as", C:"in case", D:"would have", hint:"‘unless’ ≈ ‘if not’."},
+  {id:9, kind:"mcq", q:"Which pair has the same meaning?", A:"If you study, you will pass. / You will pass, unless you study.", B:"If you study, you will pass. / You will pass if you study.", C:"If you will study, you will pass. / You will pass if you will study.", D:"If you studied, you pass. / You pass if you studied.", hint:"Clause order does not change meaning."},
+  {id:10, kind:"mcq", q:"Choose the grammatical sentence:", A:"I’ll call you when I will arrive.", B:"I call you when I arrive.", C:"I’ll call you when I arrive.", D:"I would call you when I will arrive.", hint:"Use present in time clauses for future meaning."},
+
+  // Analytical (scenarios)
+  {id:11, kind:"mcq", q:"School fair budget: 12,000 THB; stage rental: 14,500; sponsor 5,000 if we win. Best realistic future sentence if the club wins:", A:"If we win, we would rent the stage.", B:"If we win, we will rent the stage.", C:"If we won, we would rent the stage.", D:"If we had won, we would have rented the stage.", hint:"Realistic future = First conditional."},
+  {id:12, kind:"mcq", q:"If the club doesn’t win (12,000 < 14,500), choose the best sentence:", A:"If our budget were higher, we would rent the stage.", B:"If our budget is higher, we will rent the stage.", C:"If our budget had been higher, we would rent the stage now.", D:"If our budget will be higher, we would rent the stage.", hint:"Unreal present finances = Second."},
+  {id:13, kind:"mcq", q:"Forecast: Saturday rain 80%. Best fit:", A:"If it rains on Saturday, we’ll move the picnic indoors.", B:"If it rained on Saturday, we would move the picnic indoors.", C:"If it had rained on Saturday, we would have moved it indoors.", D:"We would move the picnic indoors if it would rain.", hint:"Likely future = First."},
+  {id:14, kind:"mcq", q:"Sunday rain 15% (unlikely). Best fit:", A:"If it rains on Sunday, we’ll cancel.", B:"If it rained on Sunday, we would cancel.", C:"If it had rained on Sunday, we would cancel.", D:"If it rains on Sunday, we cancel.", hint:"Unlikely future = Second."},
+  {id:15, kind:"mcq", q:"Lab timeline: 18:40 timer not set → 19:30 cake burned. Best regret sentence:", A:"If we set the timer, the cake doesn’t burn.", B:"If we set the timer, the cake will not burn.", C:"If we had set the timer, the cake wouldn’t have burned.", D:"If we were setting the timer, the cake wouldn’t burn.", hint:"Past regret = Third."},
+  {id:16, kind:"mcq", q:"Now I don’t speak Japanese; 2024 job in Tokyo went to someone else. Best present→past mixed:", A:"If I spoke Japanese, I would get the job now.", B:"If I spoke Japanese, I would have got the job last year.", C:"If I had spoken Japanese, I would get the job now.", D:"If I had spoken Japanese, I would have got the job last year.", hint:"Present unreal → past result."},
+  {id:17, kind:"mcq", q:"Attendance policy: ≥95% ⇒ bonus lab next week. Last week = 96%. Best sentence:", A:"If our average were 96%, we would get a bonus lab.", B:"If our average is 96%, we will get a bonus lab.", C:"If our average had been 96%, we would have got a bonus lab.", D:"If our average will be 96%, we will get a bonus lab.", hint:"Policy to near future = First."},
+  {id:18, kind:"mcq", q:"Energy scenario A: over target by 20 kWh. Suggest unreal fix now:", A:"If our usage were 20 kWh lower, we would hit the target.", B:"If our usage is 20 kWh lower, we will hit the target.", C:"If our usage had been 20 kWh lower, we would hit the target now.", D:"If our usage will be 20 kWh lower, we hit the target.", hint:"Present hypothetical = Second."},
+  {id:19, kind:"mcq", q:"Scenario B: already under target; future monitoring:", A:"If we stay under 400 kWh, we’ll get a rebate.", B:"If we stayed under 400 kWh, we would get a rebate.", C:"If we had stayed under 400 kWh, we would have got a rebate.", D:"If we will stay under 400 kWh, we will get a rebate.", hint:"Realistic plan = First."},
+  {id:20, kind:"mcq", q:"Survey: Revised median 78 vs Non-revised 61. Best third conditional summary:", A:"If students revise, they will score higher.", B:"If students revised, they would score higher.", C:"If students had revised, they would have scored higher.", D:"If students would revise, they would score higher.", hint:"Counterfactual past = Third."},
+  {id:21, kind:"mcq", q:"Now he is careful with money. In 2023 he bought an unnecessary phone. Best mixed:", A:"If he were careful now, he wouldn’t have bought it in 2023.", B:"If he was careful now, he wouldn’t buy it in 2023.", C:"If he had been careful in 2023, he wouldn’t buy it now.", D:"If he is careful, he won’t have bought it.", hint:"Present → past result."},
+  {id:22, kind:"mcq", q:"Lab safety rule — correct encoding:", A:"If the alarm sounds, the lab evacuates.", B:"If the alarm will sound, the lab will evacuate.", C:"If the alarm sounded, the lab would evacuate.", D:"If the alarm had sounded, the lab would have evacuated.", hint:"Rules = Zero."},
+  {id:23, kind:"mcq", q:"Target ≥85; actual 82 (−3). Advice about now:", A:"If you study one more writing set, you will already have passed.", B:"If you study one more writing set, you would pass.", C:"If you studied one more writing set, you would pass.", D:"If you had studied one more writing set, you would pass.", hint:"Advice framed as unreal now = Second."},
+  {id:24, kind:"mcq", q:"2024: Team didn’t book coach → missed venue tour. Best sentence:", A:"If we didn’t book a coach, we miss the tour.", B:"If we hadn’t booked a coach, we wouldn’t have missed the tour.", C:"If we had booked a coach, we wouldn’t have missed the tour.", D:"If we booked a coach, we wouldn’t miss the tour.", hint:"Change past → past result = Third."},
+  {id:25, kind:"mcq", q:"Past: She lost passport. Now: She isn’t on the flight. Best chain:", A:"If she hadn’t lost her passport, she would be on the flight now.", B:"If she didn’t lose her passport, she would be on the flight now.", C:"If she wouldn’t lose her passport, she would be on the flight now.", D:"If she hadn’t lost her passport, she would have been on the flight now.", hint:"Mixed past→present."}
+];
+
+/* =========================
+   DATA: Set B (15 Open-ended)
+   ========================= */
+const setB = [
+  {id:1, kind:"open", q:"Label the type: “If it rains tomorrow, we will move the ceremony indoors.” (1–3 words)", hint:"Realistic future; present in if-clause + will.", placeholder:"Answer here…"},
+  {id:2, kind:"open", q:"Complete the rule: “If the pH drops below 5, the enzyme ____.” (1–3 words)", hint:"Zero conditional: present simple.", placeholder:"denatures / becomes inactive"},
+  {id:3, kind:"open", q:"Rewrite correctly: “I’ll text you when I will arrive.”", hint:"Use present in time clause for future: when I arrive.", placeholder:"I’ll text you when I arrive."},
+  {id:4, kind:"open", q:"Gap-fill third conditional: “If I ___ (check) the route, I ___ (not/get) lost.”", hint:"had + V-ed; would(n’t) have + V-ed.", placeholder:"had checked; wouldn’t have got/gotten lost"},
+  {id:5, kind:"open", q:"Label the type: “If she had saved last year, she would own a car now.”", hint:"Past cause → present result.", placeholder:"Mixed (past → present)"},
+  {id:6, kind:"open", q:"Budget scenario (Venue 8,000; Lighting 3,500; Budget 10,000). Write one sentence showing an unreal present solution.", hint:"Second conditional pattern.", placeholder:"If our budget were higher, we would book both."},
+  {id:7, kind:"open", q:"Past: microphones weren’t charged → show delayed. Write one third-conditional sentence.", hint:"If + past perfect → would have + V-ed.", placeholder:"If we had charged the microphones, the show wouldn’t have been delayed."},
+  {id:8, kind:"open", q:"Rule to plan: “As soon as the permit arrives, the team starts rehearsals.” Paraphrase with if + will.", hint:"Keep future in main clause.", placeholder:"If the permit arrives, the team will start rehearsals."},
+  {id:9, kind:"open", q:"Forecast 10% rain (unlikely). Write one sentence that fits this scenario.", hint:"Second conditional for unlikely future.", placeholder:"If it rained on Sunday, we would postpone the game."},
+  {id:10, kind:"open", q:"Now I don’t know the password; yesterday I couldn’t access the file. Write one mixed (present → past).", hint:"Present unreal → would have + V-ed.", placeholder:"If I knew the password, I would have accessed the file yesterday."},
+  {id:11, kind:"open", q:"Scores: Reading 83 (target 85). Write one advice sentence in second conditional.", hint:"‘If I were you…’", placeholder:"If I were you, I would review text-structure questions to reach 85."},
+  {id:12, kind:"open", q:"Writing 86. Write a first-conditional plan to maintain it.", hint:"Present in if-clause; will in result.", placeholder:"If you keep practising summaries, you will maintain 86+."},
+  {id:13, kind:"open", q:"2023: She missed the application. Now: She isn’t in the programme. Write one mixed (past → present).", hint:"had + V-ed → would + base (now).", placeholder:"If she had submitted the application, she would be in the programme now."},
+  {id:14, kind:"open", q:"Fix: “If you will arrive early, we will start at 8.”", hint:"Use present in if-clause.", placeholder:"If you arrive early, we will start at 8."},
+  {id:15, kind:"open", q:"Regret with ‘If only…’: He didn’t back up files → lost draft. Write one sentence.", hint:"If only + past perfect.", placeholder:"If only he had backed up his files, he wouldn’t have lost his draft."}
+];
+
+/* =========================
+   RENDERING
+   ========================= */
+const qsEl = document.getElementById('questions');
+const paperSelect = document.getElementById('paperSelect');
+const startBtn = document.getElementById('startBtn');
+const resetBtn = document.getElementById('resetBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const checkBtn = document.getElementById('checkBtn');
+const statusEl = document.getElementById('status');
+
+function clearQuestions(){
+  qsEl.innerHTML = '';
+  statusEl.textContent = '';
+}
+function renderSet(items){
+  clearQuestions();
+
+  const title = document.createElement('div');
+  title.className = 'section-title';
+  title.textContent = paperSelect.value === 'A'
+    ? 'Set A — 25 Multiple-Choice Questions'
+    : 'Set B — 15 Open-ended Questions';
+  qsEl.appendChild(title);
+
+  items.forEach((it, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.qid = it.id;
+
+    const head = document.createElement('div');
+    head.className = 'qhead';
+
+    const badge = document.createElement('div');
+    badge.className = 'qid';
+    badge.textContent = String(i+1).padStart(2,'0');
+
+    const text = document.createElement('div');
+    text.className = 'qtext';
+    text.innerHTML = `<strong>Q.${i+1}:</strong> ${it.q}`;
+
+    head.appendChild(badge);
+    head.appendChild(text);
+    card.appendChild(head);
+
+    if(it.kind === 'mcq'){
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      ['A','B','C','D'].forEach(k => {
+        const line = document.createElement('label');
+        line.className = 'opt';
+        line.innerHTML = `
+          <input type="radio" name="q${it.id}" value="${k}">
+          <div><strong>${k}.</strong> ${it[k]}</div>
+        `;
+        opts.appendChild(line);
+      });
+      card.appendChild(opts);
+    }else{
+      const ta = document.createElement('textarea');
+      ta.className = 'oe';
+      ta.name = `q${it.id}`;
+      ta.placeholder = it.placeholder || 'Type your answer here…';
+      card.appendChild(ta);
+    }
+
+    const hint = document.createElement('div');
+    hint.className = 'hint';
+    hint.textContent = `Hint: ${it.hint}`;
+    card.appendChild(hint);
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'toggle-hint';
+    toggle.textContent = 'Show/Hide Hint';
+    toggle.addEventListener('click', () => {
+      card.classList.toggle('showhint');
+    });
+    card.appendChild(toggle);
+
+    qsEl.appendChild(card);
+  });
+}
+
+startBtn.addEventListener('click', () => {
+  const items = (paperSelect.value === 'A') ? setA : setB;
+  renderSet(items);
+  window.scrollTo({top: qsEl.offsetTop - 10, behavior:'smooth'});
+});
+
+resetBtn.addEventListener('click', ()=>{
+  document.getElementById('studentName').value = '';
+  document.getElementById('classInfo').value = '';
+  document.getElementById('remarks').value = '';
+  clearQuestions();
+});
+
+checkBtn.addEventListener('click', ()=>{
+  const missing = getMissing();
+  if(missing.length){
+    statusEl.textContent = `Please complete the following items before downloading: ${missing.join(', ')}`;
+  }else{
+    statusEl.textContent = 'All items completed. You may download your answer sheet.';
+  }
+});
+
+/* =========================
+   COLLECTION + EXPORT
+   ========================= */
+function getResponses(){
+  const set = (paperSelect.value === 'A') ? setA : setB;
+  const answers = [];
+  set.forEach((it, idx) => {
+    const qn = `Q.${idx+1}`;
+    if(it.kind === 'mcq'){
+      const val = (qsEl.querySelector(`input[name="q${it.id}"]:checked`) || {}).value || '';
+      answers.push({qnum: qn, type:'MCQ', answer: val || '(blank)', text: it.q});
+    }else{
+      const val = (qsEl.querySelector(`textarea[name="q${it.id}"]`) || {}).value || '';
+      answers.push({qnum: qn, type:'OPEN', answer: val.trim() || '(blank)', text: it.q});
+    }
+  });
+  return answers;
+}
+function getMissing(){
+  const set = (paperSelect.value === 'A') ? setA : setB;
+  const miss = [];
+  set.forEach((it, idx) => {
+    if(it.kind === 'mcq'){
+      const checked = qsEl.querySelector(`input[name="q${it.id}"]:checked`);
+      if(!checked){ miss.push(idx+1); }
+    }else{
+      const val = (qsEl.querySelector(`textarea[name="q${it.id}"]`) || {}).value.trim();
+      if(!val){ miss.push(idx+1); }
+    }
+  });
+  return miss;
+}
+
+function docHeader(){
+  return `
+  <html xmlns:o="urn:schemas-microsoft-com:office:office"
+        xmlns:w="urn:schemas-microsoft-com:office:word"
+        xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>Answer Sheet</title>
+  <style>
+    body{font-family:"Times New Roman", Times, serif; font-size:12pt}
+    h1{font-size:20pt; margin-bottom:2pt}
+    .muted{color:#555}
+    .block{margin:8pt 0}
+    .q{margin:8pt 0; page-break-inside:avoid}
+    .q b{display:inline-block; min-width:42pt}
+    .ans{margin-top:4pt}
+    .line{border-top:1px solid #999; margin:12pt 0}
+    .meta td{padding:2pt 6pt;}
+  </style>
+  </head><body>
+  `;
+}
+function docFooter(){ return `</body></html>`; }
+
+function buildDoc(){
+  const student = document.getElementById('studentName').value.trim() || '(no name)';
+  const klass = document.getElementById('classInfo').value.trim() || '(no class)';
+  const remarks = document.getElementById('remarks').value.trim();
+  const setName = (paperSelect.value === 'A') ? 'Set A — 25 MCQs' : 'Set B — 15 Open-ended';
+  const when = new Date();
+  const stamp = when.toLocaleString('en-GB', {hour12:false});
+
+  const rows = getResponses().map(r => {
+    const safeAns = r.type === 'OPEN'
+      ? `<div class="ans"><i>Your answer:</i><br>${escapeHtml(r.answer).replace(/\n/g,'<br>')}</div>`
+      : `<div class="ans"><i>Your chosen option:</i> <b>${r.answer}</b></div>`;
+    return `
+      <div class="q">
+        <b>${r.qnum}</b> ${escapeHtml(r.text)}
+        ${safeAns}
+      </div>
+    `;
+  }).join('');
+
+  const header =
+    `<h1>Answer Sheet — G9 English Conditionals</h1>
+     <div class="block muted">Set: ${setName}</div>
+     <table class="meta" cellspacing="0" cellpadding="0">
+       <tr><td><b>Name</b></td><td>${escapeHtml(student)}</td></tr>
+       <tr><td><b>Class/No.</b></td><td>${escapeHtml(klass)}</td></tr>
+       <tr><td><b>Date & Time</b></td><td>${escapeHtml(stamp)}</td></tr>
+     </table>
+     <div class="line"></div>`;
+
+  const footerNote = remarks ? `<div class="block"><b>Remark:</b> ${escapeHtml(remarks)}</div>` : '';
+
+  return docHeader() + header + rows + footerNote + docFooter();
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+downloadBtn.addEventListener('click', ()=>{
+  const missing = getMissing();
+  if(missing.length){
+    statusEl.textContent = `Please complete items: ${missing.join(', ')} before downloading.`;
+    return;
+  }
+  const html = buildDoc();
+  const blob = new Blob([html], {type: 'application/msword;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const setSlug = (paperSelect.value === 'A') ? 'SetA' : 'SetB';
+  const nameSlug = (document.getElementById('studentName').value.trim() || 'Student').replace(/\s+/g,'_');
+  a.href = url;
+  a.download = `G9_Conditionals_${setSlug}_${nameSlug}.doc`; // Word-compatible .doc
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  statusEl.textContent = 'Download started: Word-compatible .doc generated.';
+});
+
+/* Load default */
+renderSet(setA);
+</script>
+</body>
+</html>
